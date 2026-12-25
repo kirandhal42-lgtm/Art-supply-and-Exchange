@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtLoop | Art Supply Exchange</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <nav class="navbar">
+        <div class="logo">Art<span>Loop.</span></div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#marketplace">Marketplace</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <button onclick="showCart()">Cart (<span id="cart-count">0</span>)</button>
+            <button class="sell-btn" onclick="openSellForm()">+ Sell Item</button>
+        </div>
+    </nav>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">CREATE • REUSE • EXCHANGE</p>
+
+        <h1>Give Your Art Supplies<br>
+            A <span>Second Life.</span>
+        </h1>
+
+        <p>
+            Buy, sell and exchange pre-loved art materials.
+            Make creativity affordable and sustainable.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#marketplace" class="primary-btn">Explore Marketplace</a>
+            <button class="secondary-btn" onclick="openSellForm()">
+                Start Selling
+            </button>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900"
+             alt="Art supplies and painting">
+    </div>
+</section>
+
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="feature">
+        <h2>♻</h2>
+        <h3>Eco Friendly</h3>
+        <p>Reuse materials and reduce waste.</p>
+    </div>
+
+    <div class="feature">
+        <h2>🎨</h2>
+        <h3>Affordable Art</h3>
+        <p>Find quality supplies at lower prices.</p>
+    </div>
+
+    <div class="feature">
+        <h2>🤝</h2>
+        <h3>Community Exchange</h3>
+        <p>Connect with creative people.</p>
+    </div>
+
+    <div class="feature">
+        <h2>💝</h2>
+        <h3>Donate & Share</h3>
+        <p>Give unused supplies to someone.</p>
+    </div>
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+    <div class="section-heading">
+        <p>EXPLORE</p>
+        <h2>Shop By Category</h2>
+    </div>
+
+    <div class="category-list">
+        <button onclick="filterCategory('All')">All Items</button>
+        <button onclick="filterCategory('Painting')">Painting</button>
+        <button onclick="filterCategory('Drawing')">Drawing</button>
+        <button onclick="filterCategory('Craft')">Craft Supplies</button>
+        <button onclick="filterCategory('Stationery')">Stationery</button>
+        <button onclick="filterCategory('Other')">Other</button>
+    </div>
+</section>
+
+
+<!-- MARKETPLACE -->
+<section class="marketplace" id="marketplace">
+
+    <div class="market-header">
+        <div>
+            <p>FIND YOUR NEXT CREATIVE TOOL</p>
+            <h2>Explore Marketplace</h2>
+        </div>
+
+        <input type="text" id="searchInput"
+               placeholder="Search art supplies..."
+               oninput="searchProducts()">
+    </div>
+
+    <div class="filter-row">
+        <select id="conditionFilter" onchange="applyFilters()">
+            <option value="All">All Conditions</option>
+            <option value="New">New</option>
+            <option value="Like New">Like New</option>
+            <option value="Good">Good</option>
+            <option value="Used">Used</option>
+        </select>
+
+        <select id="sortFilter" onchange="applyFilters()">
+            <option value="default">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+    </div>
+
+    <div class="product-grid" id="productContainer"></div>
+
+</section>
+
+
+<!-- SELL PRODUCT MODAL -->
+<div class="modal" id="sellModal">
+    <div class="modal-content">
+
+        <span class="close" onclick="closeSellForm()">&times;</span>
+
+        <h2>List Your Art Supply</h2>
+        <p>Give your unused materials a new home.</p>
+
+        <form id="sellForm">
+
+            <input type="text" id="productName"
+                   placeholder="Product Name" required>
+
+            <select id="productCategory" required>
+                <option value="">Select Category</option>
+                <option value="Painting">Painting</option>
+                <option value="Drawing">Drawing</option>
+                <option value="Craft">Craft Supplies</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="number" id="productPrice"
+                   placeholder="Price in ₹ (0 for donation)"
+                   min="0" required>
+
+            <select id="productCondition" required>
+                <option value="">Select Condition</option>
+                <option value="New">New</option>
+                <option value="Like New">Like New</option>
+                <option value="Good">Good</option>
+                <option value="Used">Used</option>
+            </select>
+
+            <select id="productType" required>
+                <option value="">Listing Type</option>
+                <option value="Sale">For Sale</option>
+                <option value="Exchange">Exchange</option>
+                <option value="Donation">Donation</option>
+            </select>
+
+            <input type="text" id="productImage"
+                   placeholder="Image URL (optional)">
+
+            <textarea id="productDescription"
+                      placeholder="Describe your product..."
+                      required></textarea>
+
+            <input type="text" id="sellerName"
+                   placeholder="Your Name" required>
+
+            <input type="email" id="sellerEmail"
+                   placeholder="Your Email" required>
+
+            <button type="submit" class="primary-btn">
+                Publish Listing
+            </button>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeCart()">&times;</span>
+
+        <h2>Your Shopping Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <h3 id="cartTotal">Total: ₹0</h3>
+
+        <button class="primary-btn" onclick="checkout()">
+            Place Order
+        </button>
+    </div>
+</div>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div>
+        <p>OUR MISSION</p>
+        <h2>Creativity Should Never Go To Waste.</h2>
+    </div>
+
+    <p>
+        ArtLoop is a community-based marketplace that encourages
+        artists, students and creative individuals to buy, sell,
+        exchange and donate second-hand art supplies.
+
+        Our mission is to make creativity affordable while
+        promoting sustainable consumption.
+    </p>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <h2>ArtLoop.</h2>
+    <p>Reuse materials. Reimagine creativity.</p>
+    <p>© 2026 ArtLoop. All Rights Reserved.</p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
